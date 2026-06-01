@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body {
+    margin: 0;
+    width: 240px;
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    background: #1b1d22;
+    color: #e8eaed;
+    padding: 14px;
+  }
+  h1 { font-size: 14px; margin: 0 0 12px; font-weight: 600; }
+  .modes { display: flex; gap: 6px; margin-bottom: 14px; }
+  .modes button {
+    flex: 1;
+    padding: 8px 0;
+    border: 1px solid #3a3d44;
+    background: #25282e;
+    color: #cdd1d6;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .modes button:hover { background: #2f333a; }
+  .modes button.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+    font-weight: 600;
+  }
+  label { font-size: 12px; display: block; margin-bottom: 6px; color: #aab0b8; }
+  #val { color: #e8eaed; font-weight: 600; }
+  input[type="range"] { width: 100%; accent-color: #3b82f6; }
+  .hint { font-size: 10.5px; line-height: 1.4; color: #888f98; margin: 12px 0 0; }
+  .hint b { color: #aab0b8; }
+</style>
+</head>
+<body>
+  <h1>Video Screen</h1>
+  <div class="modes">
+    <button data-mode="off">Off</button>
+    <button data-mode="blur">Blur</button>
+    <button data-mode="black">Blackout</button>
+  </div>
+  <label>Blur strength: <span id="val">45px</span></label>
+  <input type="range" id="blur" min="5" max="120" step="5" value="45">
+  <p class="hint">Audio keeps playing in all modes. Controls stay visible on <b>YouTube</b> &amp; <b>Emby</b>. Shortcut: <b>Alt+Shift+B</b> to cycle.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

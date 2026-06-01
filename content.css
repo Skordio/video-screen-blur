@@ -1,0 +1,17 @@
+/* The effect targets ONLY the picture of <video> elements.
+   Audio playback is part of the media element's audio track and is
+   not affected by CSS filters, so sound keeps playing normally.
+   Custom player controls (YouTube, Emby, etc.) are separate DOM
+   elements layered over the video, so they stay sharp/visible. */
+
+/* Blur mode: heavy blur + low brightness so almost nothing is readable.
+   --vbx-blur is set from the popup's strength slider. */
+html.vbx-blur video {
+  filter: blur(var(--vbx-blur, 45px)) brightness(0.12) !important;
+}
+
+/* Blackout mode: brightness(0) renders every pixel pure black while
+   the video continues playing underneath. */
+html.vbx-black video {
+  filter: brightness(0) !important;
+}
