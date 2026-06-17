@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Video Screen (Blur / Blackout)",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Blur or completely black out any playing video while keeping the player's controls visible and audio playing.",
   "permissions": ["storage"],
   "action": {
@@ -14,7 +14,7 @@
   "commands": {
     "cycle-mode": {
       "suggested_key": { "default": "Alt+Shift+B" },
-      "description": "Cycle Off -> Blur -> Blackout"
+      "description": "Toggle blur on/off"
     }
   },
   "content_scripts": [

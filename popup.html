@@ -11,42 +11,79 @@
     color: #e8eaed;
     padding: 14px;
   }
-  h1 { font-size: 14px; margin: 0 0 12px; font-weight: 600; }
-  .modes { display: flex; gap: 6px; margin-bottom: 14px; }
-  .modes button {
-    flex: 1;
-    padding: 8px 0;
+  .head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 0 14px;
+  }
+  h1 { font-size: 14px; margin: 0; font-weight: 600; }
+  #toggle {
     border: 1px solid #3a3d44;
     background: #25282e;
     color: #cdd1d6;
-    border-radius: 8px;
+    border-radius: 999px;
+    padding: 5px 14px;
     font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
   }
-  .modes button:hover { background: #2f333a; }
-  .modes button.active {
+  #toggle:hover { background: #2f333a; }
+  #toggle.on {
     background: #3b82f6;
     border-color: #3b82f6;
     color: #fff;
+  }
+  .profiles { display: flex; gap: 5px; margin-bottom: 14px; }
+  .profiles button {
+    flex: 1;
+    padding: 6px 0;
+    border: 1px solid #3a3d44;
+    background: #25282e;
+    color: #cdd1d6;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .profiles button:hover { background: #2f333a; }
+  .profiles button.active {
+    background: #8b5cf6;
+    border-color: #8b5cf6;
+    color: #fff;
     font-weight: 600;
   }
+  .field { margin-bottom: 12px; }
   label { font-size: 12px; display: block; margin-bottom: 6px; color: #aab0b8; }
-  #val { color: #e8eaed; font-weight: 600; }
+  label .val { color: #e8eaed; font-weight: 600; }
   input[type="range"] { width: 100%; accent-color: #3b82f6; }
   .hint { font-size: 10.5px; line-height: 1.4; color: #888f98; margin: 12px 0 0; }
   .hint b { color: #aab0b8; }
 </style>
 </head>
 <body>
-  <h1>Video Screen</h1>
-  <div class="modes">
-    <button data-mode="off">Off</button>
-    <button data-mode="blur">Blur</button>
-    <button data-mode="black">Blackout</button>
+  <div class="head">
+    <h1>Video Screen</h1>
+    <button id="toggle">Off</button>
   </div>
-  <label>Blur strength: <span id="val">45px</span></label>
-  <input type="range" id="blur" min="5" max="120" step="5" value="45">
-  <p class="hint">Audio keeps playing in all modes. Controls stay visible on <b>YouTube</b> &amp; <b>Emby</b>. Shortcut: <b>Alt+Shift+B</b> to cycle.</p>
+
+  <label>Profile</label>
+  <div class="profiles">
+    <button data-profile="0">1</button>
+    <button data-profile="1">2</button>
+    <button data-profile="2">3</button>
+    <button data-profile="3">4</button>
+    <button data-profile="4">5</button>
+  </div>
+
+  <div class="field">
+    <label>Blur strength: <span class="val" id="blurVal">45px</span></label>
+    <input type="range" id="blur" min="0" max="120" step="5" value="45">
+  </div>
+
+  <div class="field">
+    <label>Dim: <span class="val" id="dimVal">0%</span></label>
+    <input type="range" id="dim" min="0" max="100" step="5" value="0">
+  </div>
+
+  <p class="hint">Each profile saves its own blur &amp; dim (0% = clear, 100% = black). Audio keeps playing. Shortcut: <b>Alt+Shift+B</b> to toggle blur on/off.</p>
   <script src="popup.js"></script>
 </body>
 </html>

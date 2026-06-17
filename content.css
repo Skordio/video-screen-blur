@@ -4,10 +4,11 @@
    Custom player controls (YouTube, Emby, etc.) are separate DOM
    elements layered over the video, so they stay sharp/visible. */
 
-/* Blur mode: heavy blur + low brightness so almost nothing is readable.
-   --vbx-blur is set from the popup's strength slider. */
+/* Blur mode: heavy blur to make content unreadable, plus an optional dim.
+   --vbx-blur and --vbx-bright are set per active profile by content.js.
+   --vbx-bright defaults to 1 (no dimming = fully visible frosted glass). */
 html.vbx-blur video {
-  filter: blur(var(--vbx-blur, 45px)) brightness(0.12) !important;
+  filter: blur(var(--vbx-blur, 45px)) brightness(var(--vbx-bright, 1)) !important;
 }
 
 /* Blackout mode: brightness(0) renders every pixel pure black while
